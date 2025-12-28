@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Generative AI & LLMs – Course Detail</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<style>
+    /* styles.css */
+
+/* Base */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+:root {
+  --bg: #05060a;
+  --bg-alt: #0f1117;
+  --card: #141824;
+  --accent: #ff5c36;
+  --accent-soft: rgba(255, 92, 54, 0.12);
+  --border: #252939;
+  --text: #f5f7ff;
+  --muted: #a6accd;
+  --success: #2ecc71;
+  --danger: #e74c3c;
+  --radius-lg: 14px;
+  --radius-md: 10px;
+  --shadow-soft: 0 18px 40px rgba(0, 0, 0, 0.45);
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: radial-gradient(circle at top left, #5513d0 0, #05060a 55%);
+  color: var(--text);
+  line-height: 1.5;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.container {
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+/* Header */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  backdrop-filter: blur(14px);
+  background: linear-gradient(to bottom, rgba(5, 6, 10, 0.96), rgba(5, 6, 10, 0.75));
+  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 0;
+}
+
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: 0.9rem;
+}
+
+.logo-img {
+  height: 32px;          /* adjust size as needed */
+  width: auto;
+  display: block;
+}
+
+.logo-text {
+  white-space: nowrap;
+}
+
+
+.nav {
+  display: flex;
+  gap: 18px;
+  font-size: 0.95rem;
+}
+
+.nav a {
+  color: var(--muted);
+  padding: 6px 0;
+  position: relative;
+}
+
+.nav a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -6px;
+  width: 0;
+  height: 2px;
+  background: var(--accent);
+  transition: width 0.2s ease;
+}
+
+.nav a:hover {
+  color: var(--text);
+}
+
+.nav a:hover::after {
+  width: 100%;
+}
+
+.header-cta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.nav-toggle {
+  display: none;
+  background: none;
+  border: 1px solid var(--border);
+  color: var(--text);
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+}
+
+/* Buttons */
+.btn {
+  border-radius: 999px;
+  padding: 8px 18px;
+  font-size: 0.9rem;
+  border: 1px solid transparent;
+  cursor: pointer;
+  font-weight: 500;
+  transition: background 0.2s ease, transform 0.1s ease, box-shadow 0.2s ease;
+}
+
+.btn.primary {
+  background: linear-gradient(120deg, #ff5c36, #ff995a);
+  color: #0b0c10;
+  box-shadow: 0 8px 20px rgba(255, 92, 54, 0.45);
+}
+
+.btn.primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 14px 34px rgba(255, 92, 54, 0.55);
+}
+
+.btn.secondary {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text);
+  border-color: rgba(255, 255, 255, 0.14);
+}
+
+.btn.ghost {
+  background: transparent;
+  color: var(--muted);
+  border-color: rgba(255, 255, 255, 0.16);
+}
+
+.btn.full-width {
+  width: 100%;
+}
+
+/* Hero */
+.hero {
+  padding: 32px 0 40px;
+}
+
+.hero-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: 32px;
+  align-items: stretch;
+}
+
+.hero-text {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.03), rgba(20, 24, 36, 0.98));
+  border-radius: 22px;
+  padding: 26px 26px 24px;
+  box-shadow: var(--shadow-soft);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.hero h1 {
+  font-size: 1.8rem;
+  margin: 0 0 10px;
+}
+
+.hero p {
+  margin: 0 0 16px;
+  color: var(--muted);
+}
+
+.hero-ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.hero-highlights {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  padding-top: 12px;
+}
+
+.hero-highlights li {
+  font-size: 0.92rem;
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+
+/* Hero meta */
+.hero-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.meta-card {
+  background: rgba(10, 12, 22, 0.96);
+  border-radius: var(--radius-lg);
+  padding: 16px 18px;
+  border: 1px solid var(--border);
+}
+
+.meta-card .label {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+
+.meta-card .value {
+  display: block;
+  margin-top: 6px;
+  font-size: 0.98rem;
+}
+
+/* Sections */
+.section {
+  padding: 32px 0;
+}
+
+.section.alt {
+  background: radial-gradient(circle at top right, #192131 0, #05060a 55%);
+}
+
+.section h2 {
+  margin: 0 0 6px;
+  font-size: 1.4rem;
+}
+
+.section-subtitle {
+  margin: 0 0 18px;
+  color: var(--muted);
+}
+
+/* Split section */
+.split-section {
+  padding: 26px 0 18px;
+}
+
+.split-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: 24px;
+}
+
+.split-left {
+  background: rgba(14, 17, 26, 0.96);
+  border-radius: var(--radius-lg);
+  padding: 20px 22px;
+  border: 1px solid var(--border);
+}
+
+.split-left p {
+  color: var(--muted);
+}
+
+.split-right {
+  background: rgba(9, 10, 16, 0.96);
+  border-radius: var(--radius-lg);
+  padding: 18px 20px;
+  border: 1px solid var(--border);
+}
+
+.tag-list {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 10px;
+}
+
+.tag-list li {
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-size: 0.82rem;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.note {
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+/* Lists */
+.bullet-list {
+  padding-left: 18px;
+  color: var(--muted);
+}
+
+/* Accordion */
+.accordion {
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border);
+  background: rgba(11, 13, 20, 0.98);
+  overflow: hidden;
+}
+
+.accordion-item + .accordion-item {
+  border-top: 1px solid var(--border);
+}
+
+.accordion-header {
+  width: 100%;
+  text-align: left;
+  padding: 14px 18px;
+  background: none;
+  border: none;
+  color: var(--text);
+  font-size: 0.96rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+}
+
+.accordion-header .icon {
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: var(--muted);
+}
+
+.accordion-body {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.22s ease;
+  padding: 0 18px;
+}
+
+.accordion-body ul {
+  margin: 10px 0 14px;
+  padding-left: 18px;
+  color: var(--muted);
+}
+
+/* Open state */
+.accordion-item.open .accordion-body {
+  max-height: 260px; /* adjust if needed */
+}
+
+.accordion-item.open .accordion-header {
+  background: var(--accent-soft);
+}
+
+.accordion-item.open .accordion-header .icon {
+  transform: rotate(45deg);
+  color: var(--accent);
+}
+
+/* Two-column layouts */
+.two-column {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+/* Testimonials */
+.testimonial {
+  background: rgba(8, 11, 20, 0.98);
+  border-radius: var(--radius-md);
+  padding: 16px 18px;
+  border: 1px solid var(--border);
+  margin-bottom: 12px;
+}
+
+.testimonial p {
+  margin: 0 0 8px;
+  color: var(--muted);
+}
+
+.testimonial .author {
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+/* FAQs & form */
+.faq-item + .faq-item {
+  margin-top: 12px;
+}
+
+.faq-item h4 {
+  margin: 0 0 4px;
+  font-size: 0.98rem;
+}
+
+.faq-item p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.contact-form {
+  background: rgba(10, 12, 22, 0.98);
+  padding: 18px 18px 16px;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border);
+}
+
+.contact-form label {
+  display: block;
+  font-size: 0.85rem;
+  margin-bottom: 10px;
+}
+
+.contact-form input,
+.contact-form select {
+  width: 100%;
+  margin-top: 4px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: #05060a;
+  color: var(--text);
+  font-size: 0.9rem;
+}
+
+.contact-form input:focus,
+.contact-form select:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px rgba(255, 92, 54, 0.4);
+}
+
+.form-message {
+  margin-top: 8px;
+  font-size: 0.82rem;
+}
+
+/* Footer */
+.site-footer {
+  padding: 18px 0 22px;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  background: #05060a;
+}
+
+.footer-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+.footer-links {
+  display: flex;
+  gap: 12px;
+}
+
+.footer-links a {
+  color: var(--muted);
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .hero-inner,
+  .split-inner,
+  .two-column {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-meta {
+    flex-direction: row;
+    overflow-x: auto;
+  }
+
+  .meta-card {
+    min-width: 180px;
+  }
+
+  .header-cta {
+    display: none;
+  }
+
+  .nav-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .nav {
+    position: absolute;
+    top: 56px;
+    right: 16px;
+    background: #2a43a7;
+    padding: 10px 14px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    min-width: 180px;
+    display: none;
+  }
+
+  .nav.open {
+    display: flex;
+  }
+}
+
+@media (max-width: 600px) {
+  .hero {
+    padding-top: 20px;
+  }
+
+  .hero-text {
+    padding: 18px 16px;
+  }
+}
+
+</style>
+<body>
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+
+      <div class="logo"></div>
+      <div class="logo">
+  <img
+    src="index.jpeg"
+    alt="VATE SoftSys logo"
+    class="logo-img"
+  />
+  <span class="logo-text">VATE SoftSys</span>
+</div>
+
+      <nav class="nav">
+        <a href="#overview">Overview</a>
+        <a href="#syllabus">Syllabus</a>
+        <a href="#tools">Tools</a>
+        <a href="#outcomes">Outcomes</a>
+        <a href="#faqs">FAQs</a>
+      </nav>
+      <div class="header-cta">
+        <button class="btn ghost">Request College Delivery</button>
+      </div>
+      <button class="nav-toggle" id="navToggle">
+        ☰
+      </button>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container hero-inner">
+      <div class="hero-text">
+        <h1>Generative AI & LLMs – 60 Hours</h1>
+        <p>
+          Build production-grade GenAI systems: retrieval-augmented generation, fine-tuning with LoRA,
+          and agent workflows using modern MLOps practices.
+        </p>
+        <div class="hero-ctas">
+          <button class="btn primary">Start Application</button>
+          <button class="btn secondary">Download Syllabus PDF</button>
+        </div>
+        <ul class="hero-highlights">
+          <li>Capstone: Deploy a full RAG pipeline to cloud</li>
+          <li>Industry workflows used by real teams</li>
+          <li>Weekend & evening batches available</li>
+        </ul>
+      </div>
+      <div class="hero-meta">
+        <div class="meta-card">
+          <span class="label">Level</span>
+          <span class="value">Intermediate – Advanced</span>
+        </div>
+        <div class="meta-card">
+          <span class="label">Format</span>
+          <span class="value">Live Online + Labs</span>
+        </div>
+        <div class="meta-card">
+          <span class="label">Certificate</span>
+          <span class="value">Industry-recognized</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Overview & Tools -->
+  <section class="split-section" id="overview">
+    <div class="container split-inner">
+      <div class="split-left">
+        <h2>Overview & Outcomes</h2>
+        <p>
+          Learn how to design, build, and deploy LLM-powered applications for real enterprise
+          workflows across search, automation, and analytics use cases.
+        </p>
+        <ul class="bullet-list">
+          <li>Design retrieval-augmented generation (RAG) systems for unstructured data.</li>
+          <li>Fine-tune foundation models using LoRA and parameter-efficient methods.</li>
+          <li>Build agents that orchestrate tools, APIs, and workflows safely.</li>
+          <li>Package and ship models using containers and CI/CD pipelines.</li>
+        </ul>
+      </div>
+      <aside class="split-right" id="tools">
+        <h3>Tools & Requirements</h3>
+        <ul class="tag-list">
+          <li>Python 3.11+</li>
+          <li>Hugging Face Transformers</li>
+          <li>LangChain / LlamaIndex</li>
+          <li>FAISS / Chroma</li>
+          <li>FastAPI, Docker</li>
+          <li>Google Colab compatible</li>
+        </ul>
+        <p class="note">
+          Prerequisites: Solid Python, basic ML knowledge, and comfort with Git & Linux.
+        </p>
+      </aside>
+    </div>
+  </section>
+
+  <!-- Syllabus (Accordion) -->
+  <section class="section" id="syllabus">
+    <div class="container">
+      <h2>Syllabus – 12 Units</h2>
+      <p class="section-subtitle">
+        Each unit includes theory, guided lab, and a graded deliverable aligned to industry workflows.
+      </p>
+
+      <div class="accordion" id="syllabusAccordion">
+        <!-- Unit 1 -->
+        <div class="accordion-item">
+          <button class="accordion-header">
+            <span>Unit 1 – Foundations of Generative AI (5 hours)</span>
+            <span class="icon">+</span>
+          </button>
+          <div class="accordion-body">
+            <ul>
+              <li>Evolution of generative models and LLMs.</li>
+              <li>Tokenization, embeddings, and attention.</li>
+              <li>Lab: Explore open models and run inference.</li>
+              <li>Deliverable: Short report on model trade-offs.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Unit 2 -->
+        <div class="accordion-item">
+          <button class="accordion-header">
+            <span>Unit 2 – Prompt Engineering & Evaluation (5 hours)</span>
+            <span class="icon">+</span>
+          </button>
+          <div class="accordion-body">
+            <ul>
+              <li>Prompt patterns for chat, extraction, and reasoning.</li>
+              <li>Guardrails and safety strategies.</li>
+              <li>Lab: Prompt library for internal knowledge base.</li>
+              <li>Deliverable: Prompt pack with evaluation report.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Add up to Unit 12 similarly -->
+        <div class="accordion-item">
+          <button class="accordion-header">
+            <span>Unit 3 – Retrieval-Augmented Generation (6 hours)</span>
+            <span class="icon">+</span>
+          </button>
+          <div class="accordion-body">
+            <ul>
+              <li>Vector databases and embedding stores.</li>
+              <li>Chunking strategies and hybrid search.</li>
+              <li>Lab: Build a RAG pipeline for PDFs.</li>
+              <li>Deliverable: Deployed RAG API with documentation.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- For brevity only 3 units shown; copy and adapt to Unit 12 -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Student Outcomes / Testimonials -->
+  <section class="section alt" id="outcomes">
+    <div class="container two-column">
+      <div>
+        <h2>Student Outcomes</h2>
+        <ul class="bullet-list">
+          <li>Deploy at least one end-to-end GenAI application to cloud.</li>
+          <li>Showcase GitHub portfolio with capstone, notebooks, and APIs.</li>
+          <li>Demonstrate hands-on experience with modern LLM tooling.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Testimonials</h3>
+        <div class="testimonial">
+          <p>
+            “The capstone helped me move from toy demos to production-ready RAG systems. I used the
+            project to crack an ML engineer role.”
+          </p>
+          <span class="author">— Arjun, ML Engineer at SaaS startup</span>
+        </div>
+        <div class="testimonial">
+          <p>
+            “Strong balance of fundamentals and hands-on labs. The Docker and API modules were
+            immediately useful at work.”
+          </p>
+          <span class="author">— Priya, Data Scientist</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQs -->
+  <section class="section" id="faqs">
+    <div class="container two-column">
+      <div>
+        <h2>FAQs</h2>
+        <div class="faq-item">
+          <h4>Who can join this course?</h4>
+          <p>
+            Working professionals, final-year students, and developers with strong Python skills and
+            basic ML understanding.
+          </p>
+        </div>
+        <div class="faq-item">
+          <h4>What is the delivery mode?</h4>
+          <p>
+            Live online sessions with recordings, weekly labs, and optional in-person workshops for
+            partner colleges.
+          </p>
+        </div>
+        <div class="faq-item">
+          <h4>Is placement support available?</h4>
+          <p>
+            Yes, learners get resume review, mock interviews, and referrals through hiring partners
+            where available.
+          </p>
+        </div>
+      </div>
+      <div>
+        <h3>Need Help?</h3>
+        <p>Share your details and the team will reach out within one business day.</p>
+        <form class="contact-form" id="leadForm">
+          <label>
+            Full Name
+            <input type="text" name="name" required />
+          </label>
+          <label>
+            Email
+            <input type="email" name="email" required />
+          </label>
+          <label>
+            Experience Level
+            <select name="experience" required>
+              <option value="">Select...</option>
+              <option value="student">Student</option>
+              <option value="0-2">0–2 years</option>
+              <option value="3-5">3–5 years</option>
+              <option value="6-8">6-8 years</option>
+              <option value="8+">8+ years</option>
+
+            </select>
+          </label>
+          <button type="submit" class="btn primary full-width">Request Callback</button>
+          <p class="form-message" id="formMessage"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© 2025 VATE SoftSys. All rights reserved.</p>
+      <div class="footer-links">
+        <a href="#">Download Full Syllabus (PDF)</a>
+        <a href="#">Contact</a>
+        <a href="#">Privacy</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
